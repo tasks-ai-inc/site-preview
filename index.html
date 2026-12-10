@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasks.AI | Teach once. Automate forever.</title>
+<meta name="description" content="Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="theme-color" content="#07080C">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tasks.AI">
+<meta property="og:title" content="Tasks.AI | Teach once. Automate forever.">
+<meta property="og:description" content="Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.">
+<meta property="og:url" content="https://tasks.ai/">
+<meta property="og:image" content="https://tasks.ai/assets/og-cover-launch.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tasks.AI | Teach once. Automate forever.">
+<meta name="twitter:description" content="Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.">
+<meta name="twitter:image" content="https://tasks.ai/assets/og-cover-launch.png">
+<link rel="alternate" type="text/plain" href="https://tasks.ai/llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://tasks.ai/#org","name":"Tasks.AI","url":"https://tasks.ai/","logo":"https://tasks.ai/assets/logo_full.png","description":"Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era."},
+{"@type":"WebSite","@id":"https://tasks.ai/#website","name":"Tasks.AI","url":"https://tasks.ai/","publisher":{"@id":"https://tasks.ai/#org"},"description":"Tasks.ai is the sovereign enterprise platform that empowers teams to share, run, and scale company know-how under full governance, so employees unlock their potential and your organization wins in the AI era.","inLanguage":"en"}
+]}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is our data used to train models?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. We never train on it, and never sell it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which AI does it use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Claude, from Anthropic is our recommendation today. Extensible to include OpenAI's Codex and Google's Gemini or any other models."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do we need an AI subscription?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Without one, tasks run on the Tasks.AI plan and you pay what the AI costs, with no markup. People who already have a Claude plan can run tasks on it instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do we install?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Tasks.ai interface is in your browser, nothing to install. To run tasks on a laptop, a small agent on that laptop is needed or connecting your AI."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Builder or Runner?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Builders create and change tasks: $20 a month. Runners run the tasks others built: $10 a month."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can we pay by invoice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, on Business and Enterprise, with 30-day terms."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can we change plan or cancel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, at any time, from Billing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you charge VAT?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tasks.AI Inc. is a US company. Businesses in the EU and UK give their VAT number and pay no VAT to us (reverse charge). US sales tax is added where it applies."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does the AI actually cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "What the model providers charge us, with no markup. Each organization sees its spend by project and person, and sets budgets."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Tasks.ai product demo: from a conversation to a task that runs",
+ "description": "A Builder teaches Tasks.ai a task in conversation and makes it live; a Runner runs it and reads what it did, with owners, versions, budgets and a record of every run.",
+ "thumbnailUrl": "https://tasks.ai/assets/demo-user-stories-poster.jpg",
+ "contentUrl": "https://tasks.ai/assets/demo-user-stories.mp4",
+ "uploadDate": "2026-12-10",
+ "duration": "PT3M48S"
+}
+</script>
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div style="background:#131820;color:#e6eaf0;font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;text-align:center;padding:8px 12px">PREVIEW, NOT THE PUBLISHED SITE &middot; tasks.ai still shows the previous version &middot; forms send nothing here</div>
+
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#home" aria-label="Tasks.AI home"><img src="assets/logo_full.png" alt="Tasks.AI" width="946" height="299"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#home" aria-current="page">Product</a>
+      <a href="governance.html">Governance</a>
+      <a href="sovereignty.html">Sovereignty</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#company">Company</a>
+    </nav>
+    <div class="actions">
+      <a class="btn ghost" href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a>
+      <a class="btn primary" href="#access">Book a demo</a>
+    </div>
+    <button class="btn ghost menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div data-view="home">
+  <section class="h-hero">
+    <div class="wrap">
+      <p class="h-kicker"><span class="kdot"></span>Teach once. Automate forever.</p>
+      <h1 class="h-title">Own your <em>AI adoption</em></h1>
+      <div class="h-row">
+        <p class="h-lead">Tasks.ai puts you in control of your AI adoption, through <strong>governance</strong> and <strong>sovereignty</strong>.</p>
+        <div class="h-ctas">
+        <a class="btn primary big" href="#access">Book a demo<i data-lucide="arrow-right"></i></a>
+      </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="eyebrow"><i data-lucide="shield-check"></i>Governance</div>
+          <h2>Decide who does what with AI.</h2>
+          <ul>
+            <li><b>Roles</b> who builds, who runs, who administers</li>
+            <li><b>Tasks and skills</b> who can use which, and which version is live</li>
+            <li><b>Security</b> each task lists what it may reach, and asks first</li>
+            <li><b>Budget</b> set per person and per project</li>
+          </ul>
+          <a class="pillar-go" href="governance.html">See how it works<i data-lucide="arrow-right"></i></a>
+        </div>
+        <div class="pillar">
+          <div class="eyebrow"><i data-lucide="key-round"></i>Sovereignty</div>
+          <h2>Your know&#8209;how stays yours.</h2>
+          <ul>
+            <li><b>No lock-in</b> Claude and other leading models, and you can change AI provider at any time</li>
+            <li><b>Your files</b> kept by Tasks.ai, or on your own code host</li>
+            <li><b>Protection</b> never used to train models</li>
+          </ul>
+          <a class="pillar-go" href="sovereignty.html">See how it works<i data-lucide="arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="marquee" aria-label="Works in the tools you already use">
+    <div class="mq-track">
+      <span>Gmail</span><span>Outlook</span><span>Google Sheets</span><span>Excel</span><span>Salesforce</span><span>HubSpot</span><span>SAP</span><span>NetSuite</span><span>Workday</span><span>Slack</span><span>Notion</span><span>Jira</span><span>Your ERP</span><span>Any website</span>
+      <span aria-hidden="true">Gmail</span><span aria-hidden="true">Outlook</span><span aria-hidden="true">Google Sheets</span><span aria-hidden="true">Excel</span><span aria-hidden="true">Salesforce</span><span aria-hidden="true">HubSpot</span><span aria-hidden="true">SAP</span><span aria-hidden="true">NetSuite</span><span aria-hidden="true">Workday</span><span aria-hidden="true">Slack</span><span aria-hidden="true">Notion</span><span aria-hidden="true">Jira</span><span aria-hidden="true">Your ERP</span><span aria-hidden="true">Any website</span>
+    </div>
+  </div>
+
+  <!-- The demo -->
+  <section class="demo-band" aria-label="See it work">
+    <div class="wrap">
+      <div class="app" id="app">
+        <div class="app-top">
+          <span class="org"><i>A</i>Acme</span>
+          <span class="crumb"><i data-lucide="layout-grid"></i>Dashboard <em>/</em> <b>Sales ops</b></span>
+          <span class="top-r"><span class="pill-dark"><i class="dot ok"></i><i data-lucide="laptop"></i>Your agent</span><span class="pill-dark"><i data-lucide="circle-help"></i>Help</span><span class="pill-dark"><i class="dot wait"></i><span id="need">1 needs you</span></span></span>
+        </div>
+        <div class="app-body">
+          <nav class="rail" aria-hidden="true" hidden>
+            <span class="launch"><i data-lucide="rocket"></i>Launch</span>
+            <span class="grp">Inbox</span>
+            <span class="ri" data-r="running"><i data-lucide="circle-play"></i><u>Running</u> <em id="c-running">0</em></span>
+            <span class="ri"><i data-lucide="clock"></i><u>Waiting</u> <em>0</em></span>
+            <span class="ri"><i data-lucide="triangle-alert"></i><u>Not done</u> <em>0</em></span>
+            <span class="ri"><i data-lucide="circle-check"></i><u>Done</u> <em id="c-done">41</em></span>
+            <span class="ri"><i data-lucide="calendar-clock"></i><u>Scheduled</u> <em>6</em></span>
+            <span class="grp">Set up</span>
+            <span class="ri" data-r="tasks"><i data-lucide="list-checks"></i><u>Tasks</u></span>
+            <span class="ri"><i data-lucide="map"></i><u>Map of work</u> <em>18</em></span>
+            <span class="ri"><i data-lucide="mic"></i><u>Recordings</u></span>
+            <span class="grp">Project</span>
+            <span class="ri" data-r="activity"><i data-lucide="activity"></i><u>Activity</u></span>
+            <span class="ri"><i data-lucide="users"></i><u>People</u></span>
+            <span class="ri"><i data-lucide="settings"></i><u>Settings</u></span>
+          </nav>
+          <div class="stage">
+            <div class="pane-main" data-s="0" hidden>
+              <p class="back">‹ Tasks</p>
+              <h3 class="pg">Weekly leads report</h3>
+              <p class="sub">Sales ops · <span class="tone hold">Draft</span></p>
+              <div class="card">
+                <p class="lblc">What it does</p>
+                <ol class="steps-list" id="s0-steps">
+                  <li>Open the leads sheet, last 7 days</li>
+                  <li>Drop the rows not written by a person</li>
+                  <li>Write the email to sales, one line per lead</li>
+                  <li>Send it from your Gmail</li>
+                </ol>
+                <div class="facts">
+                  <div><span>Uses</span><b>Google Sheets · Gmail</b></div>
+                  <div><span>Runs</span><b>Every Monday, 8:00</b></div>
+                  <div><span>Where</span><b>Your computer, as you</b></div>
+                </div>
+                <div class="btns"><span class="b pri"><i data-lucide="play"></i>Try the draft</span><span class="b"><i data-lucide="rocket"></i>Make live</span></div>
+              </div>
+            </div>
+            <div class="pane-main" data-s="1">
+              <p class="back">‹ Activity</p>
+              <h3 class="pg">Weekly leads report</h3>
+              <p class="sub"><span class="tone" id="run-state">Running</span> started by you · on your computer · Mon 8:00</p>
+              <div class="card">
+                <p class="lblc">What this run's record shows</p>
+                <ul class="rec" id="rec">
+                  <li><span>Opened “Leads 2026”, 21 rows since Nov 9</span><em>Done</em></li>
+                  <li><span>Dropped 9 rows written by a bot</span><em>Done</em></li>
+                  <li><span>Wrote the email, 12 leads</span><em>Done</em></li>
+                  <li><span>Send from you to sales@acme.com</span><em>Waiting for you</em></li>
+                </ul>
+                <div class="claim">
+                  <div><span>What the run reported</span><b id="claim">Sent 12 leads to sales.</b></div>
+                  <div><span>What the record shows</span><b id="shows">Not sent yet.</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="pane-main" data-s="2" hidden>
+              <h3 class="pg">Usage</h3>
+              <p class="sub">Acme · November</p>
+              <div class="kpis">
+                <div class="card k"><span>Runs this week</span><b>128</b><svg viewBox="0 0 120 32" class="spark" aria-hidden="true"><polyline points="0,26 17,22 34,24 51,15 68,17 85,9 102,11 120,4"/></svg><em>+31% on last week</em></div>
+                <div class="card k"><span>People running tasks</span><b>23 <small>of 40</small></b><div class="meter"><i style="width:57.5%"></i></div><em>6 new this week</em></div>
+                <div class="card k"><span>AI spend</span><b>$412 <small>of $1,000</small></b><div class="meter"><i style="width:41.2%"></i></div><em>Alerts at 50, 80, 100%</em></div>
+              </div>
+              <div class="card">
+                <p class="lblc">Spend by project</p>
+                <div class="hbars">
+                  <div><span>Finance close</span><i style="--w:72%"></i><b>$180</b></div>
+                  <div><span>Sales ops</span><i style="--w:48%"></i><b>$121</b></div>
+                  <div><span>HR onboarding</span><i style="--w:28%"></i><b>$69</b></div>
+                  <div><span>Procurement</span><i style="--w:17%"></i><b>$42</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="convo">
+            <div class="convo-head"><b id="convo-title">Your conversation</b><span>Only you see it.</span></div>
+            <div class="msgs" id="msgs"></div>
+            <div class="ask" id="ask" hidden>
+              <p class="lblw">Your call</p>
+              <p>Send this email to sales@acme.com from your Gmail?</p>
+              <div class="ask-btns"><button type="button" class="b pri" id="ask-yes">Yes, send it</button><button type="button" class="b" id="ask-no">No</button></div>
+            </div>
+            <div class="input"><span id="typing">Say how you do it, or what should change</span><span class="send">Send</span></div>
+          </aside>
+        </div>
+      </div>
+      <div class="demo-foot">
+        <p class="demo-cap" id="demo-cap">One sentence in. A task out.</p>
+        <p><button type="button" class="linkish" id="replay">Play again</button></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="obstacles">
+    <div class="wrap">
+      <h2 class="reveal">Six obstacles to AI at work. Six answers.</h2>
+      <div class="obs-grid">
+        <div class="obs reveal"><b>Your experts don't code</b><p>They teach in conversation, the way they would show a colleague.</p></div>
+        <div class="obs reveal"><b>Your know-how is your edge</b><p>You govern who can use it and what runs on it.</p></div>
+        <div class="obs reveal"><b>Without governance, AI is a risk</b><p>Roles, versioned tasks, and you decide what goes live.</p></div>
+        <div class="obs reveal"><b>One provider is a dependency</b><p>Change AI provider whenever you want, and see what each choice costs.</p></div>
+        <div class="obs reveal"><b>Delegating means being able to check</b><p>Every run shows what it says it did, next to its record.</p></div>
+        <div class="obs reveal"><b>AI must not act behind your back</b><p>You define what a task may do. Anything else asks you first.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="teams">
+    <div class="wrap">
+      <h2 class="reveal">What teams hand over first.</h2>
+      <div class="team-grid">
+        <div class="team reveal"><i data-lucide="receipt"></i><b>Finance</b><p>Match invoices to POs. Chase missing receipts. Prep the close.</p></div>
+        <div class="team reveal"><i data-lucide="trending-up"></i><b>Sales</b><p>Weekly lead report. CRM clean-up. A brief before every call.</p></div>
+        <div class="team reveal"><i data-lucide="user-plus"></i><b>HR</b><p>Onboarding checklists. Offer letters. Automated candidate sourcing.</p></div>
+        <div class="team reveal"><i data-lucide="truck"></i><b>Operations</b><p>Supplier onboarding. Order status. Monday KPIs.</p></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Governance -->
+
+
+
+  <section class="doors">
+    <div class="wrap">
+      <a class="door reveal" href="#pricing">
+        <span class="door-k"><i data-lucide="tag"></i>Pricing</span>
+        <b>From $100 a month. AI at cost.</b>
+        <span class="door-go">See plans<i data-lucide="arrow-right"></i></span>
+      </a>
+      <a class="door dark reveal" href="governance.html">
+        <span class="door-k"><i data-lucide="shield-check"></i>Governance</span>
+        <b>Roles, versions, budgets and a record of every run.</b>
+        <span class="door-go">See how it works<i data-lucide="arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="hfaq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Is our data used to train models?</summary><p>No. We never train on it, and never sell it.</p></details>
+        <details><summary>Which AI does it use?</summary><p>Claude, from Anthropic is our recommendation today. Extensible to include OpenAI's Codex and Google's Gemini or any other models.</p></details>
+        <details><summary>Do we need an AI subscription?</summary><p>No. Without one, tasks run on the Tasks.AI plan and you pay what the AI costs, with no markup. People who already have a Claude plan can run tasks on it instead.</p></details>
+        <details><summary>What do we install?</summary><p>The Tasks.ai interface is in your browser, nothing to install. To run tasks on a laptop, a small agent on that laptop is needed or connecting your AI.</p></details>
+        <details><summary>Builder or Runner?</summary><p>Builders create and change tasks: $20 a month. Runners run the tasks others built: $10 a month.</p></details>
+        <details><summary>Can we pay by invoice?</summary><p>Yes, on Business and Enterprise, with 30-day terms.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-end">
+    <div class="wrap">
+      <h2>Pick one Monday chore. Watch it go away.</h2>
+      <div class="h-ctas">
+        <a class="btn primary big" href="#access">Book a demo<i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ================= PRICING ================= -->
+<div data-view="pricing">
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Pricing</div>
+        <h2>Simple pricing. AI at cost.</h2>
+        <p class="lead">Platform and seats, plus the AI you use, at cost.</p>
+      </div>
+      <div class="plans">
+        <div class="plan"><div><h3>Team</h3><p class="who">For a team getting started, up to 5 people.</p></div>
+          <div class="price">$100<small> / month</small></div>
+          <ul><li>Up to 5 people</li><li>3 projects</li><li>Build and run tasks</li><li>Budget for the organization</li><li class="no">Recordings into tasks</li></ul>
+          <a class="btn ghost" href="#access">Book a demo</a></div>
+        <div class="plan hl"><div><h3>Business</h3><p class="who">For departments and mid-size organizations.</p></div>
+          <div class="price">$1,000<small> / month</small></div>
+          <ul><li>6 to 100 people</li><li>Unlimited projects</li><li>Recordings into tasks</li><li>Budgets by project and person</li><li>Pay by card or invoice</li></ul>
+          <a class="btn primary" href="#access">Book a demo</a></div>
+        <div class="plan"><div><h3>Enterprise</h3><p class="who">For large organizations with their own rules.</p></div>
+          <div class="price">$5,000<small> / month</small></div>
+          <ul><li>101 to 500 people</li><li>Everything in Business</li><li>Paid by invoice</li><li><span>Your own model keys or Bedrock <span class="tag-soon">soon</span></span></li></ul>
+          <a class="btn ghost" href="#access">Book a demo</a></div>
+        <div class="plan"><div><h3>Sovereign</h3><p class="who">Where data and models must stay in your hands.</p></div>
+          <div class="price">Custom</div>
+          <ul><li>Any size</li><li>Everything in Enterprise</li><li><span>Models in your own cloud <span class="tag-soon">soon</span></span></li><li>Contract and terms of your own</li></ul>
+          <a class="btn ghost" href="#access">Book a demo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sunk tight">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">On every plan</div><h2>Seats and AI.</h2></div>
+      <div class="formula">
+        <div><span class="eyebrow">Builder seat</span><span class="v">$20 / month</span><p class="muted">Builds and changes tasks. Admins take a Builder seat.</p></div>
+        <div><span class="eyebrow">Runner seat</span><span class="v">$10 / month</span><p class="muted">Runs the tasks others built.</p></div>
+        <div><span class="eyebrow">AI credit</span><span class="v">At cost</span><p class="muted">Packs of $100, $500 or $5,000, at what the models cost us. Valid 12 months.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Estimate</div><h2>Your monthly bill.</h2></div>
+      <form class="calc" id="calc" novalidate>
+        <div class="inputs">
+          <label for="c-plan">Plan
+            <select id="c-plan"><option value="team">Team, $100</option><option value="business" selected>Business, $1,000</option><option value="enterprise">Enterprise, $5,000</option></select></label>
+          <label for="c-builders">Builders and Admins <span class="hint">people who build tasks</span>
+            <input id="c-builders" type="number" min="0" max="100000" step="1" value="5" inputmode="numeric"></label>
+          <label for="c-runners">Runners <span class="hint">people who only run tasks</span>
+            <input id="c-runners" type="number" min="0" max="100000" step="1" value="40" inputmode="numeric"></label>
+        </div>
+        <div class="out" aria-live="polite">
+          <div class="line"><span>Platform</span><span id="o-plat">$1,000</span></div>
+          <div class="line"><span id="o-bl">5 Builders × $20</span><span id="o-b">$100</span></div>
+          <div class="line"><span id="o-rl">40 Runners × $10</span><span id="o-r">$400</span></div>
+          <div class="total"><span id="o-t">$1,500</span><small>a month, before AI credit and tax</small></div>
+          <p class="warn" id="o-warn" hidden></p>
+          <p class="muted" style="font-size:13.5px">AI credit comes on top, at cost, and only for what your tasks use.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band sunk tight">
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Compare</div><h2>Plans side by side.</h2></div>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead><tr><th scope="col"></th><th scope="col">Team</th><th scope="col">Business</th><th scope="col">Enterprise</th><th scope="col">Sovereign</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Platform, a month</th><td>$100</td><td>$1,000</td><td>$5,000</td><td>Custom</td></tr>
+            <tr><th scope="row">People</th><td>up to 5</td><td>6 to 100</td><td>101 to 500</td><td>any</td></tr>
+            <tr><th scope="row">Projects</th><td>3</td><td>unlimited</td><td>unlimited</td><td>unlimited</td></tr>
+            <tr><th scope="row">Recordings into tasks</th><td>–</td><td>yes</td><td>yes</td><td>yes</td></tr>
+            <tr><th scope="row">Budgets</th><td>organization</td><td>by project and person</td><td>by project and person</td><td>by project and person</td></tr>
+            <tr><th scope="row">Pay by</th><td>card</td><td>card or invoice</td><td>invoice</td><td>contract</td></tr>
+            <tr><th scope="row">Your own model keys</th><td>–</td><td>–</td><td>soon</td><td>soon</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="faq">
+        <details><summary>Can we change plan or cancel?</summary><p>Yes, at any time, from Billing.</p></details>
+        <details><summary>Do you charge VAT?</summary><p>Tasks.AI Inc. is a US company. Businesses in the EU and UK give their VAT number and pay no VAT to us (reverse charge). US sales tax is added where it applies.</p></details>
+        <details><summary>What does the AI actually cost?</summary><p>What the model providers charge us, with no markup. Each organization sees its spend by project and person, and sets budgets.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SECURITY ================= -->
+<div data-view="access">
+  <section class="band tight">
+    <div class="wrap" style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start" id="acc-wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="eyebrow">Book a demo</div>
+        <h2>Own your AI adoption.</h2>
+        <p class="lead">Tell us about your team. We'll get back to you within one business day to set up a walkthrough on your own work.</p>
+        <div class="acc-video">
+          <p class="muted">Watch it end to end, 3 min 48</p>
+          <video class="demo-video" controls preload="none" playsinline poster="assets/demo-user-stories-poster.jpg" aria-label="Tasks.ai product demo: a Builder creates a task, a Runner runs it">
+            <source src="assets/demo-user-stories.mp4" type="video/mp4">
+            Your browser cannot play this video. <a href="assets/demo-user-stories.mp4">Open it directly.</a>
+          </video>
+        </div>
+      </div>
+      <form class="calc acc-form" id="acc-form" novalidate>
+        <div class="hp" aria-hidden="true"><label for="a-site">Leave this field empty<input id="a-site" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="inputs" style="grid-column:1/-1">
+          <label for="a-name">Full name<input id="a-name" name="name" type="text" autocomplete="name" required></label>
+          <label for="a-email">Work email<input id="a-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="a-company">Company<input id="a-company" name="company" type="text" autocomplete="organization" required></label>
+          <label for="a-role">Role<select id="a-role" name="role"><option value="">Choose one</option><option>CEO / Founder</option><option>CTO / CIO / IT</option><option>Operations</option><option>Finance</option><option>Sales</option><option>HR</option><option>Other</option></select></label>
+          <label for="a-size">Company size<select id="a-size" name="size"><option value="">Choose one</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–2,000</option><option>2,000+</option></select></label>
+          <label for="a-msg">What would you hand over first? <span class="hint">optional</span><textarea id="a-msg" name="message" rows="4"></textarea></label>
+          <p class="warn" id="a-err" hidden></p>
+          <div><button class="btn primary big" type="submit">Book a demo<i data-lucide="arrow-right"></i></button></div>
+        </div>
+      </form>
+      <div class="tile" id="acc-done" hidden style="grid-column:2">
+        <span class="k">Request received</span><h3>Thanks, we'll be in touch.</h3>
+        <p>We'll reply to <b id="acc-done-mail"></b> within one business day.</p>
+        <p class="muted" id="acc-mail-note" hidden>The request may not have gone through. Please <a id="acc-mailto" href="mailto:contact@tasks.ai">send it by email</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= COMPANY ================= -->
+<div data-view="company">
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Company</div>
+        <h2>Talk to us.</h2>
+        <p class="lead">Demos, security reviews, invoices, partnerships.</p>
+        <div class="h-ctas" style="margin-top:24px"><a class="btn primary big" href="#access">Contact us<i data-lucide="arrow-right"></i></a></div>
+      </div>
+      <div class="grid2">
+        <div class="tile"><span class="k">Contact</span><h3>Talk to us</h3>
+          <p>Sales, invoices, security questions, or a demo on your own work. Send us a message with the form, or write to us directly.</p>
+          <div class="copy-row"><span class="mono" id="mail">contact@tasks.ai</span><button type="button" class="copy-btn" id="copy-mail">Copy</button></div></div>
+        <div class="tile"><span class="k">Legal entity</span><h3>Tasks.AI Inc.</h3>
+          <p>A Delaware corporation.</p>
+          <p class="muted">Backed by a filed provisional patent, priority date January 23, 2026.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div style="display:grid;gap:12px;align-content:start"><a class="mark" href="#home" aria-label="Tasks.AI home"><img src="assets/logo_full.png" alt="Tasks.AI" width="946" height="299"></a><p>Teach once. Automate forever.</p></div>
+      <div><h4>Product</h4><a href="#home">Overview</a><a href="governance.html">Governance</a><a href="sovereignty.html">Sovereignty</a><a href="#pricing">Pricing</a><a href="https://app.tasks.ai" target="_blank" rel="noopener">Sign in</a></div>
+      <div><h4>Company</h4><a href="#company">About and contact</a></div>
+      <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a></div>
+    </div>
+    <div class="base"><span>© 2026 Tasks.AI Inc., a Delaware corporation</span><span>contact@tasks.ai</span></div>
+  </div>
+</footer>
+
+<script src="assets/lucide.min.js"></script>
+<script>
+(() => {
+  const views = [...document.querySelectorAll("[data-view]")];
+  const docs = [...document.querySelectorAll("[data-doc]")];
+  const known = new Set(views.flatMap(v => v.dataset.view.split(" ")));
+  function show() {
+    if (location.hash === "#security") { location.replace("governance.html#security"); return; }
+    const name = (location.hash || "#home").slice(1);
+    const v = known.has(name) ? name : "home";
+    views.forEach(el => el.classList.toggle("on", el.dataset.view.split(" ").includes(v)));
+    docs.forEach(d => { d.hidden = d.dataset.doc !== v; });
+    document.querySelectorAll(".nav a, .doc nav a").forEach(a => {
+      if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+    window.scrollTo(0, 0);
+  }
+  const nav = document.getElementById("nav"), menuBtn = document.getElementById("menu-btn");
+  window.addEventListener("hashchange", show);
+  show();
+
+  // Audience tabs
+  const tabs = [...document.querySelectorAll('.aud-tabs [role="tab"]')];
+  tabs.forEach(t => t.addEventListener("click", () => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", String(on)); document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  }));
+
+  // Pricing estimate
+  const P = { team: 100, business: 1000, enterprise: 5000 };
+  const LIMIT = { team: [0, 5], business: [5, 100], enterprise: [100, 500] };
+  const NEXT = { team: "Business", business: "Enterprise", enterprise: "Sovereign" };
+  const $ = id => document.getElementById(id);
+  const usd = n => "$" + n.toLocaleString("en-US");
+  const num = el => { const n = Math.floor(Number(el.value)); return Number.isFinite(n) && n > 0 ? n : 0; };
+  function calc() {
+    const plan = $("c-plan").value, b = num($("c-builders")), r = num($("c-runners"));
+    $("o-plat").textContent = usd(P[plan]);
+    $("o-bl").textContent = `${b} Builder${b === 1 ? "" : "s"} × $20`; $("o-b").textContent = usd(b * 20);
+    $("o-rl").textContent = `${r} Runner${r === 1 ? "" : "s"} × $10`; $("o-r").textContent = usd(r * 10);
+    $("o-t").textContent = usd(P[plan] + b * 20 + r * 10);
+    const people = b + r, [lo, hi] = LIMIT[plan], w = $("o-warn");
+    const name = plan[0].toUpperCase() + plan.slice(1);
+    if (people > hi) { w.textContent = `${name} holds up to ${hi} people; ${people} need ${NEXT[plan]}.`; w.hidden = false; }
+    else w.hidden = true;
+  }
+  $("calc").addEventListener("input", calc);
+  $("calc").addEventListener("submit", e => e.preventDefault());
+  calc();
+
+  // Request access form
+  const af = $("acc-form");
+  af.addEventListener("submit", e => {
+    e.preventDefault();
+    const req = ["a-name", "a-email", "a-company"].map($);
+    let bad = null;
+    req.forEach(el => { const ok = el.value.trim() && (el.type !== "email" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim())); el.setAttribute("aria-invalid", String(!ok)); if (!ok && !bad) bad = el; });
+    const err = $("a-err");
+    if (bad) { err.textContent = "Please fill in your name, a valid work email and your company."; err.hidden = false; bad.focus(); return; }
+    err.hidden = true;
+    const v = id => $(id).value.trim();
+    const body = `Name: ${v("a-name")}\nEmail: ${v("a-email")}\nCompany: ${v("a-company")}\nRole: ${v("a-role") || "-"}\nCompany size: ${v("a-size") || "-"}\n\n${v("a-msg")}`;
+    const href = "mailto:contact@tasks.ai?subject=" + encodeURIComponent("Demo request: " + v("a-company")) + "&body=" + encodeURIComponent(body);
+    $("acc-mailto").href = href; $("acc-done-mail").textContent = v("a-email");
+    af.hidden = true; $("acc-done").hidden = false;
+    if ($("a-site").value) return; // a robot filled the hidden field: show the confirmation, send nothing
+    const EP = null;
+    const reason = `Role: ${v("a-role") || "-"} | Company size: ${v("a-size") || "-"} | ${v("a-msg") || "-"}`;
+    (() => Promise.resolve())(EP, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ companyName: v("a-company"), name: v("a-name"), email: v("a-email"), reason, source: "website-demo-request" }) })
+      .catch(() => { $("acc-mail-note").hidden = false; });
+  });
+
+  // Copy the contact address
+  $("copy-mail").addEventListener("click", () => {
+    const t = $("mail").textContent, btn = $("copy-mail");
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1600); };
+    try { navigator.clipboard.writeText(t).then(done, () => { getSelection().selectAllChildren($("mail")); }); }
+    catch (e) { getSelection().selectAllChildren($("mail")); }
+  });
+})();
+
+// ---------- The demo ----------
+(() => {
+  const $ = id => document.getElementById(id);
+  const app = $("app"); if (!app) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tabs = [...document.querySelectorAll(".demo-tabs [role=tab]")];
+  const panes = [...app.querySelectorAll("[data-s]")];
+  const msgs = $("msgs"), ask = $("ask"), typing = $("typing"), cap = $("demo-cap");
+  const CAPS = [
+    "One sentence in. A task out.",
+    "Monday, 8:00. It runs as her, and asks before sending.",
+    "Runs, adoption and spend. Live."
+  ];
+  let timers = [], step = 0, auto = true;
+  const later = (ms, fn) => timers.push(setTimeout(fn, reduce ? 0 : ms));
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const msg = (who, html) => { const p = document.createElement("div"); p.className = "msg " + who; p.innerHTML = html; msgs.appendChild(p); };
+  function typeOut(text, done) {
+    typing.classList.add("live");
+    if (reduce) { typing.textContent = text; done(); return; }
+    let i = 0; typing.textContent = "";
+    const t = setInterval(() => { typing.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(t); done(); } }, 22);
+    timers.push(t);
+  }
+  function resetInput() { typing.classList.remove("live"); typing.textContent = "Say how you do it, or what should change"; }
+  function rail(on) { app.querySelectorAll(".rail .ri").forEach(r => r.classList.toggle("on", r.dataset.r === on)); }
+
+  function show(n, fromUser) {
+    clear(); step = n; if (fromUser) auto = false;
+    tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === n)));
+    panes.forEach(p => p.hidden = Number(p.dataset.s) !== n);
+    msgs.innerHTML = ""; ask.hidden = true; resetInput(); cap.textContent = CAPS[n];
+    $("need").textContent = n === 1 ? "1 needs you" : "Nothing needs you";
+    [play0, play1, play2][n]();
+  }
+
+  function play0() {
+    rail("tasks"); $("convo-title").textContent = "Your conversation";
+    const steps = [...$("s0-steps").children]; steps.forEach(li => li.classList.add("pending"));
+    later(500, () => typeOut("Every Monday I pull last week's leads from our sheet, drop the spam, and email the rest to sales.", () => {
+      later(400, () => {
+        msg("me", "Every Monday I pull last week's leads from our sheet, drop the spam, and email the rest to sales."); resetInput();
+        later(700, () => {
+          steps.forEach((li, i) => later(i * 350, () => li.classList.remove("pending")));
+          later(1500, () => {
+            msg("it", "I wrote it as a task, <b>Weekly leads report</b>: 4 steps, using Google Sheets and Gmail. Which sheet holds the leads?<div class=\"chips\"><span>Leads 2026</span><span>Website forms</span></div>");
+            later(1600, () => { msg("me", "Leads 2026, every Monday at 8."); later(900, () => {
+              msg("it", "Done. Try the draft, then make it live for your team.");
+              if (auto) later(3200, () => show(1));
+            }); });
+          });
+        });
+      });
+    }));
+  }
+
+  function play1() {
+    rail("running"); $("convo-title").textContent = "Your conversation about this run";
+    const rec = [...$("rec").children]; rec.forEach(li => { li.classList.add("pending"); li.classList.remove("wait"); });
+    const state = $("run-state"); state.className = "tone"; state.textContent = "Running";
+    $("claim").textContent = "Sent 12 leads to sales."; $("shows").textContent = "Not sent yet."; $("shows").className = "bad";
+    $("c-running").textContent = "1"; $("c-done").textContent = "41";
+    rec.slice(0, 3).forEach((li, i) => later(500 + i * 700, () => li.classList.remove("pending")));
+    later(2700, () => {
+      rec[3].classList.remove("pending"); rec[3].classList.add("wait");
+      state.className = "tone hold"; state.textContent = "Waiting for you";
+      msg("it", "12 leads this week. The email is ready. I need your yes to send it from your Gmail.");
+      ask.hidden = false;
+      if (auto) later(3000, () => answer(true));
+    });
+  }
+  function answer(yes) {
+    ask.hidden = true; const rec = [...$("rec").children], state = $("run-state");
+    msg("me", yes ? "Yes, send it." : "No.");
+    rec[3].classList.remove("wait");
+    if (yes) {
+      rec[3].querySelector("em").textContent = "Done"; state.className = "tone ok"; state.textContent = "Done";
+      $("claim").textContent = "Sent 12 leads to sales."; $("shows").textContent = "Sent, 9:02, to sales@acme.com."; $("shows").className = "good";
+      $("c-running").textContent = "0"; $("c-done").textContent = "42"; $("need").textContent = "Nothing needs you";
+      later(600, () => msg("it", "Sent. Next run: Monday, 8:00."));
+    } else {
+      rec[3].querySelector("em").textContent = "Not sent"; state.className = "tone"; state.textContent = "Stopped";
+      $("shows").textContent = "Not sent: you said no."; $("c-running").textContent = "0";
+      later(600, () => msg("it", "Not sent. Nothing was done in your name."));
+    }
+    if (auto) later(4000, () => show(1));
+  }
+  $("ask-yes").addEventListener("click", () => { auto = false; clear(); answer(true); });
+  $("ask-no").addEventListener("click", () => { auto = false; clear(); answer(false); });
+  function play2() {
+    rail("activity"); $("convo-title").textContent = "Help";
+    later(600, () => msg("me", "Which project is closest to its budget?"));
+    later(1500, () => msg("it", "<b>Finance close</b>: $180 of its $250 this month, 72%. Admins are told at 80%."));
+  }
+
+  tabs.forEach(t => t.addEventListener("click", () => show(Number(t.dataset.step), true)));
+  $("replay").addEventListener("click", () => { auto = true; show(1); });
+  // Start when the demo is on screen.
+  let started = false;
+  const start = () => { if (!started) { started = true; show(1); } };
+  try { new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); start(); } }, { threshold: 0.3 }).observe(app); }
+  catch (e) { start(); }
+  setTimeout(start, 2500);
+  // Resting state before it starts: the finished task.
+})();
+
+</script>
+<script src="assets/site.js"></script>
+</body></html>
